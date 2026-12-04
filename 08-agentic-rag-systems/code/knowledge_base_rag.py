@@ -13,7 +13,8 @@ from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_huggingface import HuggingFaceEmbeddings
 import sys
-
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+from langgraph.checkpoint.memory import MemorySaver
 from pathlib import Path
 from pydantic import BaseModel, Field
 
@@ -68,45 +69,11 @@ def load_vectorstore(directory: str) -> InMemoryVectorStore:
             encode_kwargs={"normalize_embeddings": True},
         )
         vectorstore = InMemoryVectorStore.from_documents(get_markdown_files(directory), embeddings)
-
+    print(vectorstore)
     return vectorstore
 
 messages = []
 
-from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
-
-messages = []  # historial del chat (no se usa para embeddings)
-
-def answer_agent(query: str, vectorstore: InMemoryVectorStore) -> None:
-    # 1) Búsqueda SOLO con la pregunta actual
-    docs = vectorstore.similarity_search_with_score(query, k=2)
-    content = []
-    for doc, score in docs:
-        print(f"* [SIM={score:3f}] {doc.page_content} [{doc.metadata}]")
-        content.append(f"* {doc.page_content} [{doc.metadata}]")
-    
-    context = "\n\n".join(content)
-    
-    
-
-    if not messages:
-        messages.append(SystemMessage(
-            content="Eres un asistente de la knowledge base. Usa el contexto recuperado de cada turno."
-        ))
-
-    turn = messages + [
-        HumanMessage(
-            content=f"Contexto (solo este turno):\n{context}\n\nPregunta: {query}"
-        )
-    ]
-
-    # 3) El modelo ve TODO el hilo
-    response = model.invoke(turn)
-    
-    messages.append(HumanMessage(content=query))
-
-    messages.append(AIMessage(content=response.content))
-    print(response.content)
 
 def read_block() -> str | None:
     print("Pega el texto. Línea sola 'END' = enviar. Línea sola 'exit' = salir.")
@@ -124,17 +91,17 @@ def read_block() -> str | None:
         lines.append(line)
     return "\n".join(lines).strip()
 
+@tool
+def search_my_notes(query: str) -> str:
+    """Search my personal knowledge base for information."""
+    results = vectorstore.similarity_search(query, k=3)
+    return "\n\n".join(
+        f"[{doc.metadata['title']}]: {doc.page_content}"
+        for doc in results
+    )
+
+
 def answer_agent_structured(query: str, vectorstore: InMemoryVectorStore) -> None:
-    # 1) Búsqueda en el vectorstore
-    docs = vectorstore.similarity_search_with_score(query, k=2)
-    content = []
-    sources_list = []
-
-    for doc, score in docs:
-        content.append(f"* {doc.page_content} [Fuente: {doc.metadata.get('source', 'Desconocida')}]")
-        sources_list.append(doc.metadata.get('source', 'Desconocida'))
-
-    context = "\n\n".join(content)
 
     if not messages:
         messages.append(SystemMessage(
@@ -143,17 +110,25 @@ def answer_agent_structured(query: str, vectorstore: InMemoryVectorStore) -> Non
 
     turn = messages + [
         HumanMessage(
-            content=f"Contexto (solo este turno):\n{context}\n\nPregunta: {query}"
+            content=f"Pregunta: {query}"
         )
     ]
 
     # 3) Invocación usando el modelo con output estructurado
     # 'structured_model.invoke(turn)' devolverá directamente una instancia de AgentResponseSchema
-    response: Agent_Response = structured_model.invoke(turn)
+    agent = create_agent(
+        model=model,
+        tools=[search_my_notes],
+        system_prompt="Analiza archivos de código de forma objetiva y devuelve el diagnóstico solicitado.",
+        response_format=Agent_Response,
+        checkpointer=MemorySaver()
+    )
+    response: Agent_Response = agent.invoke({"messages": turn})
 
     # Actualizar historial
-    messages.append(HumanMessage(content=query))
-    messages.append(AIMessage(content=response.answer))
+    messages.append(HumanMessage(content=texto))
+    result = agent.invoke({"messages": messages})
+    messages = result["messages"]
 
     # --- 4) IMPRESIÓN ESTRUCTURADA Y VISUALMENTE LIMPIA ---
     print("\n" + "=" * 50)
