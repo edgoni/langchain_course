@@ -15,7 +15,9 @@ import math
 import os
 
 from dotenv import load_dotenv
-from langchain_openai import AzureOpenAIEmbeddings
+# Curso: Azure OpenAI embeddings. Con Gemini usa GoogleGenerativeAIEmbeddings (sin AI_ENDPOINT).
+# from langchain_openai import AzureOpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 load_dotenv()
 
@@ -54,11 +56,16 @@ def main():
     print("that can be manipulated mathematically.\n")
     print("=" * 70 + "\n")
 
-    embeddings = AzureOpenAIEmbeddings(
-        azure_endpoint=get_embeddings_endpoint(),
-        api_key=os.getenv("AI_API_KEY"),
-        model=os.getenv("AI_EMBEDDING_MODEL", "text-embedding-ada-002"),
-        api_version="2024-02-01",
+    # embeddings = AzureOpenAIEmbeddings(
+    #     azure_endpoint=get_embeddings_endpoint(),
+    #     api_key=os.getenv("AI_API_KEY"),
+    #     model=os.getenv("AI_EMBEDDING_MODEL", "text-embedding-ada-002"),
+    #     api_version="2024-02-01",
+    # )
+    google_key = os.getenv("GOOGLE_API_KEY") or os.getenv("AI_API_KEY")
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model=os.getenv("AI_EMBEDDING_MODEL", "gemini-embedding-001"),
+        google_api_key=google_key,
     )
 
     # ============================================================================

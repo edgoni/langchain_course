@@ -21,7 +21,9 @@ from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage
 from langchain_core.tools import tool
 from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_openai import AzureOpenAIEmbeddings, ChatOpenAI
+# Curso: ChatOpenAI + Azure embeddings. Con Gemini (sin AI_ENDPOINT) el tool-calling y embeddings no dan 400/404.
+# from langchain_openai import AzureOpenAIEmbeddings, ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
 load_dotenv()
 
@@ -40,17 +42,30 @@ def main():
     print("🤖 Agentic RAG System Example\n")
 
     # 1. Setup embeddings and model
-    embeddings = AzureOpenAIEmbeddings(
-        azure_endpoint=get_embeddings_endpoint(),
-        api_key=os.getenv("AI_API_KEY"),
-        model=os.getenv("AI_EMBEDDING_MODEL", "text-embedding-ada-002"),
-        api_version="2024-02-01",
+    # embeddings = AzureOpenAIEmbeddings(
+    #     azure_endpoint=get_embeddings_endpoint(),
+    #     api_key=os.getenv("AI_API_KEY"),
+    #     model=os.getenv("AI_EMBEDDING_MODEL", "text-embedding-ada-002"),
+    #     api_version="2024-02-01",
+    # )
+    # model = ChatOpenAI(
+    #     model=os.getenv("AI_MODEL"),
+    #     base_url=os.getenv("AI_ENDPOINT"),
+    #     api_key=os.getenv("AI_API_KEY"),
+    # )
+    google_key = os.getenv("GOOGLE_API_KEY") or os.getenv("AI_API_KEY")
+    model_name = (
+        os.getenv("GEMINI_MODEL")
+        or os.getenv("AI_MODEL")
+        or "gemini-3.8-flash"
     )
-
-    model = ChatOpenAI(
-        model=os.getenv("AI_MODEL"),
-        base_url=os.getenv("AI_ENDPOINT"),
-        api_key=os.getenv("AI_API_KEY"),
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model=os.getenv("AI_EMBEDDING_MODEL", "gemini-embedding-001"),
+        google_api_key=google_key,
+    )
+    model = ChatGoogleGenerativeAI(
+        model=model_name,
+        api_key=google_key,
     )
 
     # 2. Create knowledge base about LangChain and RAG

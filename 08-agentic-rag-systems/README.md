@@ -1,8 +1,8 @@
 # Building Agentic RAG Systems
 
-In this chapter, you'll learn to build **Agentic RAG** systems where AI agents intelligently decide when and how to search your documents to answer questions. Unlike traditional RAG that always searches regardless of need, agentic RAG gives your AI the autonomy to determine whether retrieval is necessary—answering directly when it has the knowledge, or searching your documents when additional context is needed.
+In this chapter, you'll learn to build **Agentic RAG** systems where AI ==agents== intelligently ==decide== ==when and how== to ==search== your ==documents== to answer questions. Unlike traditional RAG that always searches regardless of need, ==agentic RAG gives your AI== the ==autonomy== to ==determine== whether ==retrieval== is ==necessary==—answering directly when it has the knowledge, or searching your documents when additional context is needed.
 
-You'll combine everything you've learned to build intelligent question-answering systems that provide accurate, sourced answers from custom knowledge bases. You'll continue using:
+You'll combine everything you've learned to build intelligent question-answering systems ==that== provide ==accurate==, sourced ==answers== from ==custom== knowledge bases. You'll continue using:
 
 - Tools from [Function Calling & Tools](../04-function-calling-tools/README.md)
 - Agents from [Getting Started with Agents](../05-agents/README.md)
@@ -111,19 +111,19 @@ The agent uses reasoning to determine whether retrieval is necessary.
 
 ### When to Use Each Approach
 
-**Use Traditional RAG when**:
+**Use ==Traditional== RAG when**:
 
-- Every question requires searching your documents
+- ==Every== ==question== requires ==searching== your ==documents==
 - Example: "Search our legal database for cases about X"
-- You want predictable, simple behavior
+- You want ==predictable==, ==simple== ==behavior==
 
-**Use Agentic RAG when**:
+**Use ==Agentic== RAG when**:
 
-- Questions mix general knowledge and custom data
+- Questions ==mix== ==general== ==knowledge== and ==custom data==
 - Example: "What is the capital of France and what's our Paris office address?"
-  - Agent answers capital from general knowledge (Paris)
-  - Agent searches documents for office address
-- You want optimal performance and cost
+  - ==Agent answers capital from general knowledge (Paris)==
+  - ==Agent searches documents for office address==
+- ==You want optimal performance and cost==
 
 **For most applications, Agentic RAG is the better choice** because it combines flexibility with efficiency.
 
@@ -136,7 +136,6 @@ The agent uses reasoning to determine whether retrieval is necessary.
 *Agentic RAG Architecture: The agent decides whether to retrieve documents or answer directly, then generates a response with citations when needed.*
 
 **Key Components**:
-
 1. **Agent**: Makes decisions about when to search
 2. **Retrieval Tool**: Searches the vector store when needed
 3. **Vector Store**: Contains your document embeddings
@@ -288,14 +287,12 @@ from langchain_openai import AzureOpenAIEmbeddings, ChatOpenAI
 
 load_dotenv()
 
-
 def get_embeddings_endpoint():
     """Get the Azure OpenAI endpoint, removing /openai/v1 suffix if present."""
     endpoint = os.getenv("AI_ENDPOINT", "")
     if endpoint.endswith("/openai/v1"):
         endpoint = endpoint.replace("/openai/v1", "")
     return endpoint
-
 
 # Create embeddings
 embeddings = AzureOpenAIEmbeddings(

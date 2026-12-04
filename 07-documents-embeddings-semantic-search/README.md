@@ -1,8 +1,8 @@
 # Documents, Embeddings & Semantic Search
 
-In this chapter, you'll learn the complete pipeline for working with documents in AI applications — from loading and preparing documents to enabling intelligent semantic search. You'll discover how to load content from various sources, split it into manageable chunks, convert text into numerical embeddings, and perform similarity searches that understand meaning rather than just matching keywords.
+In this chapter, you'll learn the ==complete pipeline== for ==working with documents== in AI applications — from ==loading and preparing documents== to enabling ==intelligent semantic== search. You'll discover how to ==load content== from ==various sources,== split it into ==manageable chunks==, ==convert text== into ==numerical embeddings==, and perform ==similarity searches== that ==understand meaning== rather than just matching keywords.
 
-**Why learn this after agents?** You've already built agents that can use tools to solve problems. Now you'll learn how to create **retrieval tools** that give agents the power to search through your documents intelligently. This combination—agents with retrieval capabilities—enables **agentic RAG systems** where AI autonomously decides when and how to search your knowledge base to answer questions. You'll build this powerful pattern in [Building Agentic RAG Systems](../08-agentic-rag-systems/README.md).
+**Why learn this after agents?** You've already built agents that can use tools to solve problems. Now you'll ==learn== how to ==create **retrieval tools**== that ==give agents== the ==power to search== ==through== your ==documents== intelligently. This combination—agents with retrieval capabilities—enables ==**agentic RAG systems**== where ==AI autonomously decides== when and ==how to search== your knowledge base to answer questions. You'll build this powerful pattern in [Building Agentic RAG Systems](../08-agentic-rag-systems/README.md).
 
 ## Prerequisites
 
@@ -46,7 +46,6 @@ When you run the actual files, you'll see more detailed output than shown in the
 ### Part 1: Organizing the Library (Document Processing)
 
 When someone donates a massive encyclopedia to your library, you can't:
-
 - ❌ Hand readers the entire 2,000-page book
 - ❌ Give them random pages
 - ❌ Show them just individual words
@@ -88,7 +87,7 @@ LLMs have context limits which means they can only process so much text at once.
 
 ### Why Document Loaders?
 
-LLMs need text input, but data comes in many formats: text files, PDFs, websites, JSON/CSV, and more. **Document loaders handle the complexity of reading different formats.**
+LLMs need text input, but ==data== comes in ==many formats==: text files, PDFs, websites, JSON/CSV, and more. **==Document loaders== ==handle== the complexity of ==reading== different ==formats==.**
 
 <img src="images/document-processing-pipeline.png" alt="Document Processing Pipeline" width="800"/>
 
@@ -98,7 +97,7 @@ LLMs need text input, but data comes in many formats: text files, PDFs, websites
 
 ### Example 1: Loading Text Files
 
-Let's see how to use `TextLoader` to read text files and access `page_content` and `metadata`.
+Let's see how to use `TextLoader` to read ==text files== and access `page_content` and `metadata`.
 
 **Key code you'll work with:**
 
@@ -189,7 +188,7 @@ Metadata: {'source': './data/sample.txt'}
 - Each document has two main properties:
   - `page_content`: The actual text content
   - `metadata`: Information about the document (source, etc.)
-- Metadata automatically includes the source file path
+- ==Metadata== automatically ==includes== the ==source== file path
 
 ---
 
@@ -197,8 +196,8 @@ Metadata: {'source': './data/sample.txt'}
 
 ### Why Split Documents?
 
-- **LLM context limits**: Models can only process ~4,000-128,000 tokens
-- **Relevance**: Smaller chunks = more precise retrieval
+- **==LLM== context ==limits==**: Models can only process ~4,000-128,000 tokens
+- **Relevance**: ==Smaller chunks== = ==more precise retrieval==
 - **Cost**: Smaller inputs = lower API costs
 
 ### Chunk Size Trade-offs
@@ -213,6 +212,8 @@ Metadata: {'source': './data/sample.txt'}
 ### Example 2: Text Splitting
 
 Here you'll split long documents into manageable chunks using `RecursiveCharacterTextSplitter` with configurable chunk size and overlap.
+> [!master]- Acerca de overlap
+> supongo que el poverlap es lo que coge del anterior y del siguiente por si hay que coger varios chunks que se sepa decuales estan al lado del otro.
 
 **Key code you'll work with:**
 

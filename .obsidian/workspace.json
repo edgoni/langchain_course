@@ -6,10 +6,31 @@
       {
         "id": "3bc394a5eefa4bcc",
         "type": "tabs",
-        "dimension": 52.18120805369127,
+        "dimension": 49.619289340101524,
         "children": [
           {
             "id": "824064402008261b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "aclaraciones/async.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "async"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dde8013d201515c6",
+        "type": "tabs",
+        "dimension": 50.380710659898476,
+        "children": [
+          {
+            "id": "d9ce07639813765f",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -21,29 +42,23 @@
               "icon": "lucide-file",
               "title": "README"
             }
-          }
-        ]
-      },
-      {
-        "id": "dde8013d201515c6",
-        "type": "tabs",
-        "dimension": 47.81879194630873,
-        "children": [
+          },
           {
-            "id": "d9ce07639813765f",
+            "id": "cc6df8a127b64ddd",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "langchain_cheatsheet.md",
+                "file": "03-prompts-messages-outputs/README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "langchain_cheatsheet"
+              "title": "README"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -77,7 +92,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "tag:#supongo",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -222,34 +237,52 @@
       "obsidian-spaced-repetition:Revisar Tarjetas": false
     }
   },
-  "active": "824064402008261b",
+  "active": "ade91d0cd73cd5cf",
   "lastOpenFiles": [
+    "aclaraciones/async.md",
+    "venv/Lib/site-packages/azure/monitor/opentelemetry/exporter/_quickpulse/_generated/livemetrics/aio/__init__.py~RF5a26a5c.TMP",
+    "venv/Lib/site-packages/azure/monitor/opentelemetry/exporter/_quickpulse/_generated/livemetrics/py.typed~RF582ddf2.TMP",
+    "venv/Lib/site-packages/azure/monitor/opentelemetry/exporter/_quickpulse/_generated/livemetrics/_version.py~RF582dcaa.TMP",
+    "venv/Lib/site-packages/azure/ai/agentserver/responses/aio/streaming/__pycache__/__init__.cpython-313.pyc~RF582c77c.TMP",
+    "venv/Lib/site-packages/openai/types/beta/agents/vaults/__pycache__/mcp_oauth_token_endpoint_auth.cpython-313.pyc~RF54f6290.TMP",
+    "venv/Lib/site-packages/openai/types/admin/organization/workload_identity_providers/__pycache__/federation_rule_update_params.cpython-313.pyc~RF54f561c.TMP",
+    "venv/Lib/site-packages/openai/types/admin/organization/projects/__pycache__/service_account_create_response.cpython-313.pyc~RF54f4738.TMP",
+    "venv/Lib/site-packages/openai/types/admin/organization/projects/__pycache__/spend_alert_list_params.cpython-313.pyc~RF54f4573.TMP",
+    "venv/Lib/site-packages/openai/resources/admin/organization/projects/__pycache__/service_tier_settings.cpython-313.pyc~RF54f2fa9.TMP",
+    "venv/Lib/site-packages/microsoft/opentelemetry/a365/core/exporters/__pycache__/utils.cpython-313.pyc~RF54f2066.TMP",
+    "venv/Lib/site-packages/torch-2.15.0.dist-info/licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+    "venv/Lib/site-packages/torch-2.15.0.dist-info/licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+    "venv/Lib/site-packages/torch-2.15.0.dist-info/licenses/third_party/pocketfft/LICENSE.md",
+    "venv/Lib/site-packages/networkx/drawing/tests/baseline/test_house_with_colors.png",
+    "venv/Lib/site-packages/networkx/drawing/tests/baseline/test_display_shortest_path.png",
+    "venv/Lib/site-packages/networkx/drawing/tests/baseline/test_display_labels_and_colors.png",
+    "venv/Lib/site-packages/networkx/drawing/tests/baseline/test_display_house_with_colors.png",
+    "venv/Lib/site-packages/networkx/drawing/tests/baseline/test_display_complex.png",
+    "venv/Lib/site-packages/networkx/drawing/tests/baseline/test_display_empty_graph.png",
+    "venv/Lib/site-packages/narwhals-2.30.0.dist-info/licenses/LICENSE.md",
+    "venv/Lib/site-packages/huggingface_hub/templates/datasetcard_template.md",
+    "venv/Lib/site-packages/huggingface_hub/templates/modelcard_template.md",
+    "venv/Lib/site-packages/sklearn/externals/array_api_extra/README.md",
+    "venv/Lib/site-packages/sklearn/externals/array_api_compat/README.md",
+    "venv/Lib/site-packages/sklearn/datasets/images/flower.jpg",
+    "venv/Lib/site-packages/sklearn/datasets/images/china.jpg",
+    "venv/Lib/site-packages/sentence_transformers/sparse_encoder/model_card_template.md",
+    "venv/Lib/site-packages/sentence_transformers/sentence_transformer/model_card_template.md",
+    "venv/Lib/site-packages/sentence_transformers/multi_vector_encoder/model_card_template.md",
+    "venv/Lib/site-packages/sentence_transformers/cross_encoder/model_card_template.md",
+    "venv/Lib/site-packages/sentence_transformers/base/model_card_template.md",
+    "venv/Lib/site-packages/scipy/ndimage/tests/dots.png",
+    "venv/Lib/site-packages/scipy/fft/_duccfft/LICENSE.md",
+    "venv/Lib/site-packages/sympy/plotting/tests/test_region_xor.png",
+    "08-agentic-rag-systems/assignment.md",
+    "03-prompts-messages-outputs/README.md",
+    "langchain_cheatsheet.md",
+    "07-documents-embeddings-semantic-search/README.md",
+    "08-agentic-rag-systems/README.md",
     "07-documents-embeddings-semantic-search/assignment.md",
     "06-mcp/assignment.md",
-    "06-mcp/code/mcp_servers.py",
     "06-mcp/README.md",
-    "aclaraciones/async.md",
-    "aclaraciones",
     "05-agents/README.md",
-    "05-agents/assignment.md",
-    "langchain_cheatsheet.md",
-    "05-agents/code/research_agent.py",
-    "venv/Lib/site-packages/langchain_google_genai.zip",
-    "04-function-calling-tools/assignment.md",
-    "venv/Lib/site-packages/google/genai/_gaos/resources/interactions/codemenderagentconfig/fixrequest/__pycache__/desktop.ini",
-    "venv/Lib/site-packages/google/genai/_gaos/resources/interactions/placecitation/desktop.ini",
-    "venv/Scripts/filetype.exe",
-    "04-function-calling-tools/README.md",
-    "venv/Lib/site-packages/tenacity-9.1.4.dist-info/licenses/LICENSE",
-    "venv/Lib/site-packages/tenacity-9.1.4.dist-info/WHEEL",
-    "venv/Lib/site-packages/tenacity-9.1.4.dist-info/top_level.txt",
-    "03-prompts-messages-outputs/assignment.md",
-    "03-prompts-messages-outputs/README.md",
-    "02-chat-models/README.md",
-    "02-chat-models/assignment.md",
-    "01-introduction/assignment.md",
-    "01-introduction/README.md",
-    "00-course-setup/README.md",
-    "00-course-setup/APPENDIX.md"
+    "05-agents/assignment.md"
   ]
 }

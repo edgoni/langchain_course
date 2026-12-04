@@ -51,7 +51,7 @@ glycolysis, the Krebs cycle, and the electron transport chain.
 
     with_overlap = RecursiveCharacterTextSplitter(
         chunk_size=150,
-        chunk_overlap=30,
+        chunk_overlap=80,
     )
 
     chunks2 = with_overlap.create_documents([text])
@@ -61,7 +61,7 @@ glycolysis, the Krebs cycle, and the electron transport chain.
 
         # Highlight overlap if not the first chunk
         if i > 0:
-            overlap = doc.page_content[:30]
+            overlap = doc.page_content[:80]
             print(f'   ↪️  Overlaps with: "{overlap}..."')
         print()
 
